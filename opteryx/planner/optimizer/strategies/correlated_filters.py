@@ -177,6 +177,6 @@ class CorrelatedFiltersStrategy(OptimizationStrategy):
         return plan
 
     def should_i_run(self, plan):
-        # only run if there are LIMIT clauses in the plan
+        # only run if there are JOIN clauses in the plan
         candidates = get_nodes_of_type_from_logical_plan(plan, (LogicalPlanStepType.Join,))
         return len(candidates) > 0

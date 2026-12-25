@@ -210,6 +210,6 @@ class PredicateOrderingStrategy(OptimizationStrategy):
         return plan
 
     def should_i_run(self, plan):
-        # only run if there are LIMIT clauses in the plan
+        # only run if there are FILTER clauses in the plan
         candidates = get_nodes_of_type_from_logical_plan(plan, (LogicalPlanStepType.Filter,))
         return len(candidates) > 0

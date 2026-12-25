@@ -175,7 +175,7 @@ def binary_operations(
         and left_type in (OrsoTypes.DATE, OrsoTypes.TIMESTAMP)
         and right_type in (OrsoTypes.DATE, OrsoTypes.TIMESTAMP)
     ):
-        # substracting dates results in an INTERVAL (months, seconds)
+        # subtracting dates results in an INTERVAL (months, seconds)
         arr = OPERATOR_FUNCTION_MAP["Minus"](left, right)
         arr64 = arr.astype(numpy.int64)
 
